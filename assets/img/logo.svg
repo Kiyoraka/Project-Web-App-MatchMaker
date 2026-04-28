@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="logoEm" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E8E5E"/>
+      <stop offset="1" stop-color="#0F4C3A"/>
+    </linearGradient>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8C674"/>
+      <stop offset="1" stop-color="#C9A961"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded square -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#logoEm)"/>
+  <!-- 8-point Islamic star (two squares overlaid) -->
+  <g transform="translate(32 32)">
+    <rect x="-16" y="-16" width="32" height="32" fill="url(#logoGold)" opacity="0.95"/>
+    <rect x="-16" y="-16" width="32" height="32" fill="url(#logoGold)" opacity="0.95" transform="rotate(45)"/>
+    <!-- Inner crescent + dot suggesting heart/connection -->
+    <circle r="9" fill="#0F4C3A"/>
+    <circle r="5" cx="-1.5" cy="-1.5" fill="#FAF8F3"/>
+    <circle r="3" cx="2" cy="0" fill="#0F4C3A"/>
+  </g>
+</svg>

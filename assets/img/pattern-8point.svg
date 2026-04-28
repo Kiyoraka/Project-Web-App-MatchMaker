@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
+  <defs>
+    <pattern id="p" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#0F4C3A" stroke-width="1.2">
+        <!-- 8-point star (two overlapping squares rotated 45deg) -->
+        <g transform="translate(70 70)">
+          <rect x="-30" y="-30" width="60" height="60"/>
+          <rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/>
+          <circle r="14"/>
+          <circle r="42"/>
+        </g>
+        <!-- Connecting lines -->
+        <g transform="translate(70 70)">
+          <line x1="-60" y1="0" x2="-30" y2="0"/>
+          <line x1="30" y1="0" x2="60" y2="0"/>
+          <line x1="0" y1="-60" x2="0" y2="-30"/>
+          <line x1="0" y1="30" x2="0" y2="60"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="280" height="280" fill="url(#p)"/>
+</svg>

@@ -1,0 +1,225 @@
+/* MyDeenMate — Emerald Sanctum Design Tokens
+ * Single source of truth for color, typography, spacing, motion.
+ * All values exposed as CSS custom properties on :root and [data-theme="dark"].
+ */
+
+:root {
+  /* ============ PALETTE — Light Mode (default) ============ */
+  --color-emerald-900: #0A3527;
+  --color-emerald-700: #0F4C3A;
+  --color-emerald-500: #1E8E5E;
+  --color-emerald-300: #6FC9A2;
+  --color-emerald-100: #D9F0E5;
+
+  --color-gold-700: #9C7F38;
+  --color-gold-500: #C9A961;
+  --color-gold-300: #E8C674;
+  --color-gold-100: #F5E8C4;
+
+  --color-cream: #FAF8F3;
+  --color-pearl: #FFFFFF;
+  --color-charcoal: #0E1411;
+  --color-slate: #1A2420;
+
+  --color-ink-900: #0E1411;
+  --color-ink-700: #2A3530;
+  --color-ink-500: #5A6B62;
+  --color-ink-300: #97A89E;
+  --color-ink-100: #DDE4DF;
+
+  --color-crimson: #B33A3A;
+  --color-crimson-soft: #E8C2C2;
+  --color-amber: #D4A574;
+  --color-amber-soft: #F4E4D0;
+
+  /* ============ SEMANTIC TOKENS — Light Mode ============ */
+  --bg-page: var(--color-cream);
+  --bg-surface: var(--color-pearl);
+  --bg-surface-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.65);
+  --bg-pattern-opacity: 0.04;
+
+  --color-primary: var(--color-emerald-700);
+  --color-primary-hover: var(--color-emerald-900);
+  --color-primary-soft: var(--color-emerald-100);
+  --color-accent: var(--color-gold-500);
+  --color-accent-hover: var(--color-gold-700);
+
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-500);
+  --text-muted: var(--color-ink-300);
+  --text-inverse: var(--color-cream);
+  --text-on-primary: var(--color-cream);
+  --text-accent: var(--color-gold-700);
+
+  --border-subtle: var(--color-ink-100);
+  --border-default: #E0E6E2;
+  --border-strong: var(--color-ink-300);
+  --border-focus: var(--color-emerald-500);
+
+  --color-delta: var(--color-crimson);
+  --color-delta-bg: #FCE8E8;
+  --color-epsilon: var(--color-amber);
+  --color-epsilon-bg: var(--color-amber-soft);
+
+  /* ============ TYPOGRAPHY ============ */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --fs-xs: 0.75rem;     /* 12px */
+  --fs-sm: 0.875rem;    /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md: 1.125rem;    /* 18px */
+  --fs-lg: 1.25rem;     /* 20px */
+  --fs-xl: 1.5rem;      /* 24px */
+  --fs-2xl: 2rem;       /* 32px */
+  --fs-3xl: 2.5rem;     /* 40px */
+  --fs-4xl: 3.5rem;     /* 56px */
+  --fs-5xl: 4.5rem;     /* 72px */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-display: 800;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.7;
+
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.04em;
+  --ls-display: -0.025em;
+
+  /* ============ SPACING (4px base) ============ */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+  --space-20: 5rem;     /* 80 */
+  --space-24: 6rem;     /* 96 */
+
+  /* ============ RADIUS ============ */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* ============ SHADOWS — soft, layered, neumorphic-ready ============ */
+  --shadow-xs: 0 1px 2px rgba(14, 20, 17, 0.04);
+  --shadow-sm: 0 2px 6px rgba(14, 20, 17, 0.06), 0 1px 2px rgba(14, 20, 17, 0.04);
+  --shadow-md: 0 4px 16px rgba(14, 20, 17, 0.08), 0 2px 4px rgba(14, 20, 17, 0.04);
+  --shadow-lg: 0 12px 32px rgba(14, 20, 17, 0.10), 0 4px 8px rgba(14, 20, 17, 0.06);
+  --shadow-xl: 0 24px 64px rgba(14, 20, 17, 0.14), 0 8px 16px rgba(14, 20, 17, 0.08);
+
+  --shadow-emerald-glow: 0 8px 32px rgba(30, 142, 94, 0.18);
+  --shadow-gold-glow: 0 8px 32px rgba(201, 169, 97, 0.22);
+
+  --shadow-neuro-out:
+    -6px -6px 16px rgba(255, 255, 255, 0.85),
+    6px 6px 16px rgba(14, 20, 17, 0.08);
+  --shadow-neuro-in:
+    inset -3px -3px 8px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 8px rgba(14, 20, 17, 0.08);
+
+  /* ============ MOTION ============ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.5, -0.5, 0.1, 1.5);
+
+  --dur-instant: 80ms;
+  --dur-fast: 160ms;
+  --dur-normal: 280ms;
+  --dur-slow: 480ms;
+  --dur-slower: 800ms;
+  --dur-cinematic: 1200ms;
+
+  /* ============ Z-INDEX ============ */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* ============ AURORA HERO GRADIENT (login) ============ */
+  --gradient-aurora:
+    radial-gradient(at 20% 20%, var(--color-emerald-500) 0%, transparent 55%),
+    radial-gradient(at 80% 30%, var(--color-gold-500) 0%, transparent 50%),
+    radial-gradient(at 60% 90%, var(--color-emerald-900) 0%, transparent 60%),
+    linear-gradient(135deg, var(--color-emerald-700) 0%, var(--color-emerald-900) 100%);
+
+  --gradient-emerald: linear-gradient(135deg, var(--color-emerald-500) 0%, var(--color-emerald-700) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-gold-300) 0%, var(--color-gold-500) 100%);
+  --gradient-success-dial: conic-gradient(from -90deg, var(--color-emerald-500) 0%, var(--color-gold-500) 100%);
+}
+
+/* ============ DARK MODE ============ */
+[data-theme="dark"] {
+  --bg-page: var(--color-charcoal);
+  --bg-surface: var(--color-slate);
+  --bg-surface-elevated: #233028;
+  --bg-glass: rgba(26, 36, 32, 0.55);
+  --bg-pattern-opacity: 0.06;
+
+  --color-primary: var(--color-emerald-500);
+  --color-primary-hover: var(--color-emerald-300);
+  --color-primary-soft: rgba(30, 142, 94, 0.18);
+  --color-accent: var(--color-gold-300);
+  --color-accent-hover: var(--color-gold-500);
+
+  --text-primary: #F5F2EA;
+  --text-secondary: #B8C4BD;
+  --text-muted: #7E8C84;
+  --text-inverse: var(--color-ink-900);
+  --text-on-primary: var(--color-charcoal);
+  --text-accent: var(--color-gold-300);
+
+  --border-subtle: rgba(245, 242, 234, 0.08);
+  --border-default: rgba(245, 242, 234, 0.14);
+  --border-strong: rgba(245, 242, 234, 0.28);
+  --border-focus: var(--color-emerald-300);
+
+  --color-delta: #E66565;
+  --color-delta-bg: rgba(179, 58, 58, 0.18);
+  --color-epsilon: var(--color-gold-300);
+  --color-epsilon-bg: rgba(212, 165, 116, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.50), 0 2px 4px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.60), 0 8px 16px rgba(0, 0, 0, 0.40);
+
+  --shadow-neuro-out:
+    -6px -6px 16px rgba(60, 75, 68, 0.22),
+    6px 6px 16px rgba(0, 0, 0, 0.50);
+  --shadow-neuro-in:
+    inset -3px -3px 8px rgba(60, 75, 68, 0.18),
+    inset 3px 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-normal: 0ms;
+    --dur-slow: 0ms;
+    --dur-slower: 0ms;
+    --dur-cinematic: 0ms;
+  }
+}

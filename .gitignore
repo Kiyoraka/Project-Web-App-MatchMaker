@@ -1,5 +1,19 @@
 # List of ignore folder and files
 /[Tt]emp/
+
+# Working plan files (Alice's reference, not tracked)
+Project Resources/project-plan.md
+Project Resources/project-plan-*.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code settings
+.claude/
+
 # List of ignore files
 *.exe
 *.txt
