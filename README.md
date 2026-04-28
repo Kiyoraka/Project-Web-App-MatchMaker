@@ -35,12 +35,35 @@ Deep emerald + antique gold + cream/charcoal. Avoids "hookup app" colors per the
 
 ## Operational Flow
 
+### Linear Onboarding (full-screen, no nav)
 1. **Integrity Lock** — e-KYC mock + live selfie + marital status declaration. Dark mode mandatory.
 2. **Engine Room** — 10 psychometric + 10 spiritual situational sliders. Building Your Resonance Profile.
 3. **Sorting Desk** — Drag-drop 12 tiles into Δ Dealbreakers vs ε Preferences. High-friction warning above 5 dealbreakers.
-4. **Match Dashboard** — Animated SVG ring dial + 6-axis radar chart + green-flag pills + Wali Anchor Badge. Lead with the score, never with a photo.
-5. **Wali Portal** — Inbox of pending reviews + match report with confidence slider. Live mini-dial preview updates in real time. High-Risk banner if score drops below 50%.
-6. **Admin Console** — Bento dashboard with stat tiles, inline-SVG team org chart, recent match feed, role table, and read-only candidates / walis / matches tables.
+
+### Role Dashboards (consistent left-sidebar shell + hash-routed panels)
+
+**Candidate Dashboard** (`pages/candidate-match.html`)
+- `#match` — SC dial + radar + Wali Anchor Badge (default)
+- `#wali-status` — Anchor detail
+- `#flags` — Green flags + interaction lock
+- `#resonance` — Read-only Phase 2 answers
+- `#tiles` — Read-only Phase 3 zones
+- `#verification` — Integrity Lock status
+- `#account` — Reset demo, sign out
+
+**Wali Dashboard** (`pages/wali-dashboard.html`)
+- `#pending` — Awaiting your anchor (default)
+- `#reviewing` — Mid-review
+- `#approved` — Done
+- `#mentees` — Candidates you anchor
+- `#anchors` — History of submitted ω
+- `#consultations` — High-risk matches needing recorded consult
+
+**Admin Console** (`pages/admin-dashboard.html`)
+- `#overview` — Mission Control stats (default)
+- `#activity` — Recent match feed
+- `#candidates` / `#walis` / `#matches` — Read-only tables
+- `#formula` — Compatibility scoring reference (IP-protected note)
 
 ## Demo Walk-through (two browser windows)
 
