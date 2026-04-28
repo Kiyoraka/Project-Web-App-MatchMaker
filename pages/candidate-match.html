@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Your Match</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body class="bg-pattern">
+  <header class="app-header">
+    <div class="container row-between">
+      <a class="brand" href="candidate-match.html">
+        <img src="../assets/img/logo.svg" alt=""> MyDeenMate
+      </a>
+      <div class="row gap-4">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="match-shell">
+    <div class="container">
+      <p class="eyebrow text-center">Phase 5 · Final Synthesis</p>
+
+      <section class="match-hero">
+        <div id="dialHost" data-dial-host></div>
+        <h1 style="margin-top: var(--space-4);">A high-probability match has been found.</h1>
+        <p class="text-muted" style="max-width: 620px;">This score is your <em>Strategic Compatibility</em> — combining your psychometric profile, spiritual alignment, and your Wali's anchor. It updates the moment your guardian submits their review.</p>
+        <div data-wali-badge></div>
+      </section>
+
+      <div class="match-summary">
+        <section class="card card-glass">
+          <h3 style="margin-bottom: var(--space-4);">Your Match</h3>
+          <div class="match-profile">
+            <img class="avatar avatar-xl" data-match-avatar style="margin: 0 auto var(--space-4); display:block;">
+            <h2 data-match-name>—</h2>
+            <p class="text-muted mono" data-match-meta style="margin-top: var(--space-1);">—</p>
+            <p data-match-bio style="margin-top: var(--space-4); line-height: var(--lh-relaxed);">—</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 style="margin-bottom: var(--space-3);">Trait Resonance</h3>
+          <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">A six-axis read of where you align and where you'll need conversation.</p>
+          <div data-radar-host style="aspect-ratio: 1/1; max-width: 360px; margin: 0 auto;"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h3 style="margin-bottom: var(--space-4);">Green Flags</h3>
+        <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">Each of your non-negotiables this match has cleared.</p>
+        <div class="green-flags" data-green-flags></div>
+      </section>
+
+      <div class="interaction-lock">
+        🔒 <strong>Interaction Locked</strong> — Direct messaging unlocks once your Wali completes their confidence review.
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script src="../assets/js/formula.js"></script>
+  <script src="../assets/js/dial.js"></script>
+  <script src="../assets/js/radar.js"></script>
+  <script>
+    const user = MDM.router.guard('candidate');
+    if (!user) { /* */ }
+    MDM.router.bindLogout();
+    MDM.router.bindThemeToggle();
+
+    // Find a match where this candidate appears, else fall back to match-001
+    const allMatches = MDM.store.getMatches();
+    let match = allMatches.find((m) => m.candidateA === user.id || m.candidateB === user.id);
+    if (!match) match = allMatches[0];
+
+    const partnerId = match.candidateA === user.id ? match.candidateB : match.candidateA;
+    const me = MDM.store.getCandidateById(user.id) || MDM.store.getCandidateById(match.candidateA);
+    const partner = MDM.store.getCandidateById(partnerId);
+    const wali = MDM.store.getWaliById(match.waliId);
+
+    // Profile
+    document.querySelector('[data-match-avatar]').src = `../assets/img/avatars/${partner.avatar}`;
+    document.querySelector('[data-match-name]').textContent = partner.name;
+    document.querySelector('[data-match-meta]').textContent = `${partner.age} · ${partner.city}`;
+    document.querySelector('[data-match-bio]').textContent = partner.bio;
+
+    // Dial
+    const result = MDM.formula.computeForMatch(match);
+    const dial = MDM.dial.createDial(document.getElementById('dialHost'), { size: 240, label: 'Strategic Match' });
+    setTimeout(() => dial.animateTo(result.sc, 1300), 350);
+
+    // Radar
+    const axes = MDM.MOCK.RADAR_AXES;
+    const a = me.traits;
+    const b = partner.traits;
+    MDM.radar.renderRadar(document.querySelector('[data-radar-host]'), {
+      axes,
+      userA: [a.ei, a.deen, a.comms, a.family, a.finance, a.lifestyle],
+      userB: [b.ei, b.deen, b.comms, b.family, b.finance, b.lifestyle],
+      labelA: 'You',
+      labelB: partner.name.split(' ')[0]
+    });
+
+    // Green flags
+    const tilesById = Object.fromEntries(MDM.MOCK.NON_NEGOTIABLE_TILES.map((t) => [t.id, t.label]));
+    const flagsHost = document.querySelector('[data-green-flags]');
+    (match.greenFlags || []).forEach((id) => {
+      const div = document.createElement('div');
+      div.className = 'green-flag';
+      div.textContent = tilesById[id] || id;
+      flagsHost.appendChild(div);
+    });
+
+    // Wali badge
+    const badgeHost = document.querySelector('[data-wali-badge]');
+    function renderBadge() {
+      const m = MDM.store.getMatchById(match.id);
+      if (m && m.omega !== null && m.omega !== undefined) {
+        badgeHost.innerHTML = `<span class="pill pill-verified">★ Wali Verified ✓ +${result.waliBoost}% boost</span>`;
+      } else {
+        badgeHost.innerHTML = `<span class="pill pill-pending">⏳ Wali Reviewing... (${wali ? wali.name : 'Mentor'})</span>`;
+      }
+    }
+    renderBadge();
+    // Poll for wali submission so cross-window demo updates without a manual refresh
+    setInterval(() => {
+      const m = MDM.store.getMatchById(match.id);
+      const fresh = MDM.formula.computeForMatch(m);
+      if (Math.abs(fresh.sc - dial.value) > 0.5) dial.animateTo(fresh.sc, 800);
+      renderBadge();
+    }, 2500);
+  </script>
+</body>
+</html>

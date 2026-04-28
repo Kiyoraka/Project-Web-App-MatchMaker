@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Computing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body class="bg-pattern">
+  <main class="processing-shell">
+    <div class="processing-card scale-in">
+      <div class="brand" style="justify-content:center; margin-bottom: var(--space-6);">
+        <img src="../assets/img/logo.svg" alt=""> MyDeenMate
+      </div>
+
+      <h2 style="margin-bottom: var(--space-6);">Computing Your Match</h2>
+
+      <div id="lines" class="stack-sm" style="text-align:left;">
+        <div class="processing-line" data-line="1" style="animation-delay: 200ms;">› Identity gate (k = 1) ........................ verified ✓</div>
+        <div class="processing-line" data-line="2" style="animation-delay: 700ms;">› Psychometric profile aggregated .......... ready</div>
+        <div class="processing-line" data-line="3" style="animation-delay: 1200ms;">› Spiritual alignment computed ............... ready</div>
+        <div class="processing-line" data-line="4" style="animation-delay: 1700ms;">› Divergence factors checked ................. cleared</div>
+        <div class="processing-line" data-line="5" style="animation-delay: 2200ms;">› Candidate pool scanned ..................... 1 high-probability match</div>
+        <div class="processing-line" data-line="6" style="animation-delay: 2800ms;">› Awaiting Wali confidence (ω) ............... pending review</div>
+      </div>
+
+      <div style="margin-top: var(--space-8); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted);">
+        Loading your dashboard…
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script>
+    MDM.router.applyTheme();
+    const user = MDM.router.guard('candidate');
+    if (!user) { /* */ }
+
+    setTimeout(() => {
+      window.location.href = 'candidate-match.html';
+    }, 3500);
+  </script>
+</body>
+</html>

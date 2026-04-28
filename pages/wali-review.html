@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Wali Review</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body class="bg-pattern">
+  <header class="app-header">
+    <div class="container row-between">
+      <a class="brand" href="wali-inbox.html">
+        <img src="../assets/img/logo.svg" alt=""> MyDeenMate · Wali
+      </a>
+      <div class="row gap-4">
+        <a href="wali-inbox.html" class="btn btn-ghost btn-sm">← Back to inbox</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="review-shell">
+    <div class="container">
+      <p class="eyebrow">Match Report</p>
+      <h1 style="margin-bottom: var(--space-8);" data-pair-title>—</h1>
+
+      <div class="review-grid">
+        <section>
+          <div class="card" style="margin-bottom: var(--space-5);">
+            <h3 style="margin-bottom: var(--space-4);">The Pair</h3>
+            <div class="grid grid-2" data-pair-cards></div>
+          </div>
+
+          <div class="card" style="margin-bottom: var(--space-5);">
+            <h3 style="margin-bottom: var(--space-3);">Trait Resonance</h3>
+            <div data-radar-host style="aspect-ratio: 1/1; max-width: 380px; margin: 0 auto;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-3);">Engine Read</h3>
+            <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">Pre-Wali baseline. The score below your slider is what the candidates currently see.</p>
+            <table class="table">
+              <tbody>
+                <tr><td>Psychometric Alignment</td><td class="mono" data-cell-psy>—</td></tr>
+                <tr><td>Spiritual Alignment</td><td class="mono" data-cell-spi>—</td></tr>
+                <tr><td>Divergence (Δ)</td><td class="mono" data-cell-delta>—</td></tr>
+                <tr><td>Friction (ε)</td><td class="mono" data-cell-eps>—</td></tr>
+                <tr><td><strong>Raw Coefficient</strong></td><td class="mono" data-cell-raw>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card confidence-card">
+            <h3 style="margin-bottom: var(--space-2);">Your Confidence Anchor</h3>
+            <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-6);">
+              How well does this candidate align with your mentee's long-term family goals?
+            </p>
+
+            <div class="slider-wrapper">
+              <div class="slider-labels">
+                <span>Hesitant</span><span>Neutral</span><span>Strongly support</span>
+              </div>
+              <input type="range" class="slider" id="omega" min="0" max="100" value="0">
+              <div class="text-center mono" style="margin-top: var(--space-2);">
+                ω = <span data-omega-value>0</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-8); text-align:center;">
+              <div data-mini-dial style="margin: 0 auto; max-width: 180px;"></div>
+              <p class="text-muted" style="font-size: var(--fs-xs); margin-top: var(--space-3);">Live preview — what candidates will see after you submit</p>
+            </div>
+
+            <div class="high-risk-banner" id="highRisk">
+              ⚠ High-Risk Match — recorded consultation required before unlock.
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="submitAnchor" style="margin-top: var(--space-6);">Submit Anchor &amp; Approve</button>
+            <p class="text-muted text-center" style="font-size: var(--fs-xs); margin-top: var(--space-3);">Once submitted, the candidates' chat unlocks if score remains above the safety threshold.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script src="../assets/js/formula.js"></script>
+  <script src="../assets/js/dial.js"></script>
+  <script src="../assets/js/radar.js"></script>
+  <script>
+    const user = MDM.router.guard('wali');
+    if (!user) { /* */ }
+    MDM.router.bindLogout();
+    MDM.router.bindThemeToggle();
+
+    const params = new URLSearchParams(window.location.search);
+    const matchId = params.get('id') || 'match-001';
+    const match = MDM.store.getMatchById(matchId);
+    if (!match) {
+      document.body.innerHTML = '<main class="container" style="padding: var(--space-12); text-align:center;"><h2>Match not found</h2><p><a href="wali-inbox.html">Back to inbox</a></p></main>';
+      throw new Error('match not found');
+    }
+
+    const a = MDM.store.getCandidateById(match.candidateA);
+    const b = MDM.store.getCandidateById(match.candidateB);
+
+    document.querySelector('[data-pair-title]').textContent = `${a.name} & ${b.name}`;
+
+    // Pair cards
+    const pairHost = document.querySelector('[data-pair-cards]');
+    [a, b].forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'text-center';
+      div.style.padding = 'var(--space-4)';
+      div.innerHTML = `
+        <img class="avatar avatar-lg" src="../assets/img/avatars/${c.avatar}" style="margin: 0 auto var(--space-3); display:block;">
+        <div style="font-weight: var(--fw-semibold);">${c.name}</div>
+        <div class="text-muted" style="font-size: var(--fs-sm);">${c.age} · ${c.city}</div>
+        <p style="font-size: var(--fs-sm); margin-top: var(--space-3); line-height: var(--lh-snug);">${c.bio}</p>
+      `;
+      pairHost.appendChild(div);
+    });
+
+    // Radar
+    const axes = MDM.MOCK.RADAR_AXES;
+    MDM.radar.renderRadar(document.querySelector('[data-radar-host]'), {
+      axes,
+      userA: [a.traits.ei, a.traits.deen, a.traits.comms, a.traits.family, a.traits.finance, a.traits.lifestyle],
+      userB: [b.traits.ei, b.traits.deen, b.traits.comms, b.traits.family, b.traits.finance, b.traits.lifestyle],
+      labelA: a.name.split(' ')[0],
+      labelB: b.name.split(' ')[0]
+    });
+
+    // Engine read cells
+    document.querySelector('[data-cell-psy]').textContent = match.psy.toFixed(1);
+    document.querySelector('[data-cell-spi]').textContent = match.spi.toFixed(1);
+    document.querySelector('[data-cell-delta]').textContent = match.delta.toFixed(2);
+    document.querySelector('[data-cell-eps]').textContent = match.epsilon.toFixed(2);
+    const baseline = MDM.formula.computeForMatch(match, 0);
+    document.querySelector('[data-cell-raw]').textContent = baseline.raw.toFixed(1) + ' / 100';
+
+    // Live preview dial
+    const miniDial = MDM.dial.createDial(document.querySelector('[data-mini-dial]'), { size: 180, label: 'Final Coefficient' });
+    miniDial.setValue(baseline.sc);
+
+    const omegaInput = document.getElementById('omega');
+    const omegaValEl = document.querySelector('[data-omega-value]');
+    const banner = document.getElementById('highRisk');
+
+    function updatePreview() {
+      const w = Number(omegaInput.value);
+      omegaValEl.textContent = w;
+      const r = MDM.formula.computeForMatch(match, w);
+      miniDial.setValue(r.sc);
+      if (r.sc < 50) banner.classList.add('is-shown');
+      else banner.classList.remove('is-shown');
+    }
+    omegaInput.addEventListener('input', updatePreview);
+    updatePreview();
+
+    // Mark match as Reviewing while page open
+    if (match.status === 'pending') MDM.store.setMatchStatus(match.id, 'reviewing');
+
+    document.getElementById('submitAnchor').addEventListener('click', () => {
+      const w = Number(omegaInput.value);
+      MDM.store.setOmega(match.id, w);
+      window.location.href = 'wali-inbox.html';
+    });
+  </script>
+</body>
+</html>

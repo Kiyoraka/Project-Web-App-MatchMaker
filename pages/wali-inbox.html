@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Wali Inbox</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body class="bg-pattern">
+  <header class="app-header">
+    <div class="container row-between">
+      <a class="brand" href="wali-inbox.html">
+        <img src="../assets/img/logo.svg" alt=""> MyDeenMate · Wali
+      </a>
+      <div class="row gap-4">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="inbox-shell">
+    <div class="container-narrow">
+      <p class="eyebrow">Mentor Review Deck</p>
+      <h1 style="margin-bottom: var(--space-2);">Pending Reviews</h1>
+      <p class="text-muted" style="margin-bottom: var(--space-8);">These matches have already cleared the engine's psychometric and spiritual gates. Your task is the human anchor — the stabilizing review that makes the score real.</p>
+
+      <div id="matchList" class="stack-sm"></div>
+
+      <div id="emptyState" class="card text-center" style="display:none;">
+        <p class="text-muted">No pending reviews. Your mentees will surface here when their matches qualify.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script>
+    const user = MDM.router.guard('wali');
+    if (!user) { /* */ }
+    MDM.router.bindLogout();
+    MDM.router.bindThemeToggle();
+
+    // Show ALL matches in demo mode (regardless of wali assignment) for click-through ease
+    const matches = MDM.store.getMatches();
+    const list = document.getElementById('matchList');
+
+    if (matches.length === 0) {
+      document.getElementById('emptyState').style.display = 'block';
+    } else {
+      matches.forEach((m) => {
+        const a = MDM.store.getCandidateById(m.candidateA);
+        const b = MDM.store.getCandidateById(m.candidateB);
+        const wali = MDM.store.getWaliById(m.waliId);
+
+        const row = document.createElement('a');
+        row.href = `wali-review.html?id=${encodeURIComponent(m.id)}`;
+        row.className = 'match-card-row';
+        row.innerHTML = `
+          <div class="match-card-pair">
+            <img class="avatar" src="../assets/img/avatars/${a.avatar}" alt="">
+            <div style="font-size: var(--fs-lg); color: var(--text-muted);">×</div>
+            <img class="avatar" src="../assets/img/avatars/${b.avatar}" alt="">
+            <div style="margin-left: var(--space-3);">
+              <div style="font-weight: var(--fw-semibold);">${a.name} &amp; ${b.name}</div>
+              <div class="text-muted" style="font-size: var(--fs-xs);">Mentor: ${wali ? wali.name : '—'} · Raw alignment ${m.rawAlignment}%</div>
+            </div>
+          </div>
+          <span class="pill pill-${m.status}">${m.status}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
