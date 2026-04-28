@@ -56,8 +56,26 @@
       </form>
 
       <aside class="login-hint">
-        <strong>Demo credentials</strong> — password is always <code>admin123</code>.<br>
-        Use <code>admin@gmail.com</code> for Admin, any other email for Candidate or Wali (selected above).
+        <strong>Demo accounts</strong> — password is always <code>admin123</code>. Click any email to auto-fill.
+        <div class="demo-group">
+          <div class="demo-group-label">Admin</div>
+          <button type="button" class="demo-email" data-email="admin@gmail.com" data-role="candidate">admin@gmail.com</button>
+        </div>
+        <div class="demo-group">
+          <div class="demo-group-label">Candidates</div>
+          <button type="button" class="demo-email" data-email="aisha@example.com" data-role="candidate">aisha@example.com</button>
+          <button type="button" class="demo-email" data-email="fatimah@example.com" data-role="candidate">fatimah@example.com</button>
+          <button type="button" class="demo-email" data-email="maryam@example.com" data-role="candidate">maryam@example.com</button>
+          <button type="button" class="demo-email" data-email="ahmad@example.com" data-role="candidate">ahmad@example.com</button>
+          <button type="button" class="demo-email" data-email="yusuf@example.com" data-role="candidate">yusuf@example.com</button>
+          <button type="button" class="demo-email" data-email="bilal@example.com" data-role="candidate">bilal@example.com</button>
+        </div>
+        <div class="demo-group">
+          <div class="demo-group-label">Walis / Mentors</div>
+          <button type="button" class="demo-email" data-email="wali.uncle@example.com" data-role="wali">wali.uncle@example.com</button>
+          <button type="button" class="demo-email" data-email="wali.hassan@example.com" data-role="wali">wali.hassan@example.com</button>
+          <button type="button" class="demo-email" data-email="wali.khalid@example.com" data-role="wali">wali.khalid@example.com</button>
+        </div>
       </aside>
     </section>
 
@@ -78,6 +96,18 @@
     const errBox = document.getElementById('loginError');
     const errMsg = errBox.querySelector('[data-error-msg]');
     const card = document.querySelector('.login-card');
+
+    // Wire demo-email buttons — auto-fill email + role + password for instant presentation flow
+    document.querySelectorAll('.demo-email').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('email').value = btn.dataset.email;
+        document.getElementById('password').value = 'admin123';
+        const wantedRole = btn.dataset.role;
+        const radio = document.querySelector(`input[name="role"][value="${wantedRole}"]`);
+        if (radio) radio.checked = true;
+        document.getElementById('email').focus();
+      });
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
