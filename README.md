@@ -16,8 +16,8 @@ This repo contains a **hardcoded vanilla web demo**. No frameworks. No build ste
 | Role | Email | Password |
 |------|-------|----------|
 | Admin | `admin@gmail.com` | `admin123` |
-| Candidate | any email (e.g. `aisha@example.com`) | `admin123` |
-| Wali | any email (e.g. `wali.uncle@example.com`) | `admin123` |
+| Candidate | any email (e.g. `aisha@gmail.com`) | `admin123` |
+| Wali | any email (e.g. `wali.uncle@gmail.com`) | `admin123` |
 
 Role is selected on the login page via radio toggle.
 
@@ -44,8 +44,8 @@ Deep emerald + antique gold + cream/charcoal. Avoids "hookup app" colors per the
 
 ## Demo Walk-through (two browser windows)
 
-1. **Window A** — login as `aisha@example.com` (Candidate). Walk Integrity Lock → 20 sliders → Sorting Desk → Match Dashboard. Note Wali Anchor Badge is "Reviewing".
-2. **Window B** — login as `wali.uncle@example.com` (Wali). Open the inbox, click match-001, drag the confidence slider, watch the mini-dial update live, click Submit Anchor.
+1. **Window A** — login as `aisha@gmail.com` (Candidate). Walk Integrity Lock → 20 sliders → Sorting Desk → Match Dashboard. Note Wali Anchor Badge is "Reviewing".
+2. **Window B** — login as `wali.uncle@gmail.com` (Wali). Open the inbox, click match-001, drag the confidence slider, watch the mini-dial update live, click Submit Anchor.
 3. **Window A** — within ~2.5s the dial re-animates to the new score and the badge flips to "Wali Verified" with the boost percentage.
 4. **Window C (optional)** — login as `admin@gmail.com` to see the bento dashboard with all match states.
 

@@ -5,7 +5,8 @@
   'use strict';
 
   const NS = 'mdm:';
-  const KEY_INIT = NS + 'initialized';
+  const SEED_VERSION = 2;            // bump when seed data changes (e.g. email domain swap)
+  const KEY_INIT = NS + 'seed-version';
   const KEY_USER = NS + 'currentUser';
   const KEY_CANDIDATES = NS + 'candidates';
   const KEY_WALIS = NS + 'walis';
@@ -32,17 +33,20 @@
   }
 
   function initSeed(force = false) {
-    if (!force && localStorage.getItem(KEY_INIT)) return;
+    const storedVersion = Number(localStorage.getItem(KEY_INIT) || 0);
+    if (!force && storedVersion >= SEED_VERSION) return;
     const seed = root.MDM && root.MDM.MOCK;
     if (!seed) {
       console.error('[store] mock-data.js must load before store.js');
       return;
     }
+    // Wipe stale seed-derived collections so the new emails / data take effect.
+    // Profiles + currentUser are preserved on minor bumps; cleared on force or first init.
     write(KEY_CANDIDATES, seed.candidates);
     write(KEY_WALIS, seed.walis);
     write(KEY_MATCHES, seed.matches);
-    write(KEY_PROFILES, {});
-    localStorage.setItem(KEY_INIT, '1');
+    if (storedVersion === 0 || force) write(KEY_PROFILES, {});
+    localStorage.setItem(KEY_INIT, String(SEED_VERSION));
   }
 
   function clearAll() {

@@ -50,7 +50,7 @@
   const candidates = [
     {
       id: 'cand-aisha',
-      email: 'aisha@example.com',
+      email: 'aisha@gmail.com',
       name: 'Aisha B.',
       gender: 'female',
       age: 27,
@@ -61,7 +61,7 @@
     },
     {
       id: 'cand-fatimah',
-      email: 'fatimah@example.com',
+      email: 'fatimah@gmail.com',
       name: 'Fatimah H.',
       gender: 'female',
       age: 25,
@@ -72,7 +72,7 @@
     },
     {
       id: 'cand-maryam',
-      email: 'maryam@example.com',
+      email: 'maryam@gmail.com',
       name: 'Maryam S.',
       gender: 'female',
       age: 29,
@@ -83,7 +83,7 @@
     },
     {
       id: 'cand-ahmad',
-      email: 'ahmad@example.com',
+      email: 'ahmad@gmail.com',
       name: 'Ahmad H.',
       gender: 'male',
       age: 30,
@@ -94,7 +94,7 @@
     },
     {
       id: 'cand-yusuf',
-      email: 'yusuf@example.com',
+      email: 'yusuf@gmail.com',
       name: 'Yusuf R.',
       gender: 'male',
       age: 32,
@@ -105,7 +105,7 @@
     },
     {
       id: 'cand-bilal',
-      email: 'bilal@example.com',
+      email: 'bilal@gmail.com',
       name: 'Bilal L.',
       gender: 'male',
       age: 28,
@@ -119,7 +119,7 @@
   const walis = [
     {
       id: 'wali-ibrahim',
-      email: 'wali.uncle@example.com',
+      email: 'wali.uncle@gmail.com',
       name: 'Uncle Ibrahim',
       avatar: 'avatar-7.svg',
       relationshipTo: 'cand-aisha',
@@ -127,7 +127,7 @@
     },
     {
       id: 'wali-hassan',
-      email: 'wali.hassan@example.com',
+      email: 'wali.hassan@gmail.com',
       name: 'Imam Hassan',
       avatar: 'avatar-8.svg',
       relationshipTo: 'cand-fatimah',
@@ -135,7 +135,7 @@
     },
     {
       id: 'wali-khalid',
-      email: 'wali.khalid@example.com',
+      email: 'wali.khalid@gmail.com',
       name: 'Khalid the Father',
       avatar: 'avatar-9.svg',
       relationshipTo: 'cand-maryam',
