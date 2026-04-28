@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Integrity Lock</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body>
+  <main class="lock-shell">
+    <section class="lock-card scale-in">
+      <div class="lock-header">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">
+          <h1>Integrity Gate</h1>
+          <p>Three checks. Each one binding. Once cleared, your profile is verified and the matching engine activates.</p>
+        </div>
+      </div>
+
+      <p class="eyebrow" style="margin-top: var(--space-6);">Phase 1 of 3 · Zero-Trust Verification</p>
+
+      <div class="lock-checklist">
+        <div class="check-item" data-step="ekyc">
+          <div class="check-icon">①</div>
+          <div class="check-content">
+            <div class="check-title">Identity Verification (e-KYC)</div>
+            <div class="check-desc">Scan a government-issued ID. We hash the document and discard the image.</div>
+          </div>
+          <button class="btn btn-gold btn-sm" data-action="ekyc">Start</button>
+        </div>
+
+        <div class="check-item" data-step="selfie">
+          <div class="check-icon">②</div>
+          <div class="check-content">
+            <div class="check-title">Live Selfie</div>
+            <div class="check-desc">A blink-detection capture confirms a real person is signing in.</div>
+          </div>
+          <button class="btn btn-gold btn-sm" data-action="selfie">Capture</button>
+        </div>
+
+        <div class="check-item" data-step="marital">
+          <div class="check-icon">③</div>
+          <div class="check-content">
+            <div class="check-title">Marital Status Declaration</div>
+            <div class="check-desc">Legally binding. Misrepresentation voids your profile.</div>
+
+            <div class="stack" style="margin-top: var(--space-3); display:none;" data-marital-form>
+              <label style="display:flex; align-items:flex-start; gap: var(--space-2); font-size: var(--fs-sm);">
+                <input type="checkbox" id="maritalCheckbox" style="margin-top: 4px;">
+                <span>I affirm that I am currently unmarried (or otherwise legally eligible for Nikah under my madhhab) and consent to MyDeenMate processing my data per the operational flow.</span>
+              </label>
+              <div class="field">
+                <label for="signature" style="font-size: var(--fs-xs);">Type your full name as digital signature</label>
+                <input class="input" type="text" id="signature" placeholder="Full legal name">
+              </div>
+              <div class="row-end">
+                <button class="btn btn-ghost btn-sm" data-marital-cancel>Cancel</button>
+                <button class="btn btn-primary btn-sm" data-marital-submit>Sign &amp; Confirm</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" data-action="marital">Sign</button>
+        </div>
+      </div>
+
+      <div class="row-end" style="margin-top: var(--space-8);">
+        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
+        <button class="btn btn-primary btn-lg" id="continueBtn">Unlock the Engine</button>
+      </div>
+
+      <div id="lockDenied" class="lock-denied">
+        Access Denied — complete all three integrity checks before continuing.
+      </div>
+    </section>
+  </main>
+
+  <!-- e-KYC modal -->
+  <div class="modal-backdrop" id="modalEkyc" style="display:none;">
+    <div class="modal">
+      <h3 style="margin-bottom: var(--space-2);">e-KYC Scan</h3>
+      <p class="text-muted" style="margin-bottom: var(--space-6);">Position your ID inside the frame. Hold steady.</p>
+      <div style="aspect-ratio: 4/3; background: var(--bg-page); border: 2px dashed var(--border-default); border-radius: var(--radius-md); display:grid; place-items:center; margin-bottom: var(--space-6); position:relative; overflow:hidden;">
+        <div data-scanner style="font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-secondary);">Scanning...</div>
+        <div style="position:absolute; top:0; left:0; right:0; height: 2px; background: var(--gradient-gold); animation: scanLine 1.6s var(--ease-in-out) infinite;"></div>
+      </div>
+      <div class="row-end">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Selfie modal -->
+  <div class="modal-backdrop" id="modalSelfie" style="display:none;">
+    <div class="modal">
+      <h3 style="margin-bottom: var(--space-2);">Live Selfie</h3>
+      <p class="text-muted" style="margin-bottom: var(--space-6);">Look at the camera. Blink twice when ready.</p>
+      <div style="aspect-ratio: 1/1; max-width: 280px; margin: 0 auto var(--space-6); background: var(--bg-page); border-radius: 50%; border: 4px solid var(--color-gold-500); display:grid; place-items:center; box-shadow: var(--shadow-gold-glow); position:relative; overflow:hidden;">
+        <div style="font-size: 64px; opacity: 0.5;">👤</div>
+        <div style="position:absolute; inset:0; border-radius:50%; box-shadow: inset 0 0 40px rgba(201, 169, 97, 0.4); pointer-events:none;"></div>
+      </div>
+      <div class="row-end">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock animation overlay -->
+  <div class="unlock-overlay" id="unlockOverlay">
+    <div class="text-center">
+      <div class="unlock-ring" style="margin: 0 auto;"></div>
+      <div class="unlock-text">Engine Unlocking</div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes scanLine { 0%,100% { top:0; } 50% { top: calc(100% - 2px); } }
+  </style>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script>
+    const user = MDM.router.guard('candidate');
+    if (!user) { /* router redirects */ }
+    MDM.router.bindLogout();
+
+    const profile = MDM.store.getProfile(user.id);
+    const state = { ekyc: profile.phase1.ekyc, selfie: profile.phase1.selfie, marital: profile.phase1.marital };
+
+    const items = {
+      ekyc: document.querySelector('[data-step="ekyc"]'),
+      selfie: document.querySelector('[data-step="selfie"]'),
+      marital: document.querySelector('[data-step="marital"]')
+    };
+
+    function refresh() {
+      Object.entries(state).forEach(([k, v]) => {
+        items[k].classList.toggle('is-complete', !!v);
+        const btn = items[k].querySelector('[data-action]');
+        if (btn) {
+          btn.textContent = v ? 'Verified ✓' : (k === 'marital' ? 'Sign' : (k === 'selfie' ? 'Capture' : 'Start'));
+          btn.disabled = !!v;
+        }
+      });
+    }
+    refresh();
+
+    function openModal(id) { document.getElementById(id).style.display = 'grid'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    document.querySelectorAll('[data-modal-close]').forEach((b) => {
+      b.addEventListener('click', () => { closeModal('modalEkyc'); closeModal('modalSelfie'); });
+    });
+
+    items.ekyc.querySelector('[data-action]').addEventListener('click', () => {
+      openModal('modalEkyc');
+      const t = document.querySelector('#modalEkyc [data-scanner]');
+      let dots = 0;
+      const tick = setInterval(() => { dots = (dots + 1) % 4; t.textContent = 'Scanning' + '.'.repeat(dots); }, 220);
+      setTimeout(() => {
+        clearInterval(tick);
+        t.textContent = 'Verified ✓';
+        setTimeout(() => { closeModal('modalEkyc'); state.ekyc = true; persist(); refresh(); }, 700);
+      }, 2000);
+    });
+
+    items.selfie.querySelector('[data-action]').addEventListener('click', () => {
+      openModal('modalSelfie');
+      setTimeout(() => { closeModal('modalSelfie'); state.selfie = true; persist(); refresh(); }, 2200);
+    });
+
+    const maritalForm = document.querySelector('[data-marital-form]');
+    items.marital.querySelector('[data-action]').addEventListener('click', () => {
+      maritalForm.style.display = 'flex';
+    });
+    document.querySelector('[data-marital-cancel]').addEventListener('click', () => {
+      maritalForm.style.display = 'none';
+    });
+    document.querySelector('[data-marital-submit]').addEventListener('click', () => {
+      const checked = document.getElementById('maritalCheckbox').checked;
+      const sig = document.getElementById('signature').value.trim();
+      if (!checked || !sig) {
+        alert('Please tick the affirmation and type your full name.');
+        return;
+      }
+      MDM.store.savePhase1(user.id, { marital: true, signature: sig });
+      state.marital = true;
+      maritalForm.style.display = 'none';
+      refresh();
+    });
+
+    function persist() {
+      MDM.store.savePhase1(user.id, state);
+    }
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      if (!state.ekyc || !state.selfie || !state.marital) {
+        const denied = document.getElementById('lockDenied');
+        denied.classList.remove('is-shown');
+        void denied.offsetWidth;
+        denied.classList.add('is-shown');
+        return;
+      }
+      const overlay = document.getElementById('unlockOverlay');
+      overlay.classList.add('is-active');
+      setTimeout(() => { window.location.href = 'candidate-phase2.html'; }, 1600);
+    });
+  </script>
+</body>
+</html>

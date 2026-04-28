@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Building Your Resonance Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body class="bg-pattern">
+  <header class="app-header">
+    <div class="container row-between">
+      <a class="brand" href="candidate-phase1.html">
+        <img src="../assets/img/logo.svg" alt=""> MyDeenMate
+      </a>
+      <div class="row gap-4">
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="assess-shell">
+    <div class="container-narrow">
+      <p class="eyebrow text-center">Phase 2 of 3 · Multidimensional Data Harvesting</p>
+      <h1 class="text-center" style="margin-bottom: var(--space-8);">Building Your Resonance Profile</h1>
+
+      <div class="card assess-card">
+        <div class="assess-progress">
+          <div class="progress-ring" data-progress-ring>
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle class="ring-track" cx="28" cy="28" r="24"/>
+              <circle class="ring-fill" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+            </svg>
+            <span class="ring-value mono" data-progress-pct>0%</span>
+          </div>
+          <div class="assess-progress-meta">
+            <div class="assess-progress-title">Resonance Profile</div>
+            <div class="assess-progress-count"><span data-progress-count>0</span> / 20</div>
+          </div>
+        </div>
+
+        <div class="scenario" id="scenarioPane">
+          <div class="scenario-cat" data-cat>Psychometric</div>
+          <div class="scenario-prompt" data-prompt></div>
+
+          <div class="slider-wrapper">
+            <div class="slider-labels">
+              <span data-label-low>Strongly disagree</span>
+              <span data-label-mid>Neutral</span>
+              <span data-label-high>Strongly agree</span>
+            </div>
+            <input type="range" class="slider" min="0" max="100" value="50" data-slider>
+            <div class="text-center mono text-muted" style="font-size: var(--fs-xs);">
+              Score: <span data-score>50</span>
+            </div>
+          </div>
+
+          <div class="assess-controls">
+            <button class="btn btn-ghost" data-prev>← Previous</button>
+            <button class="btn btn-primary" data-next>Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script>
+    const user = MDM.router.guard('candidate');
+    if (!user) { /* redirected */ }
+    MDM.router.bindLogout();
+    MDM.router.bindThemeToggle();
+
+    const TOTAL = 20;
+    const PSY = MDM.MOCK.SCENARIOS_PSY;
+    const SPI = MDM.MOCK.SCENARIOS_SPI;
+
+    const profile = MDM.store.getProfile(user.id);
+    const psyAnswers = (profile.psyAnswers || []).slice();
+    const spiAnswers = (profile.spiAnswers || []).slice();
+
+    let idx = 0;
+
+    const promptEl = document.querySelector('[data-prompt]');
+    const catEl = document.querySelector('[data-cat]');
+    const slider = document.querySelector('[data-slider]');
+    const scoreEl = document.querySelector('[data-score]');
+    const lowEl = document.querySelector('[data-label-low]');
+    const midEl = document.querySelector('[data-label-mid]');
+    const highEl = document.querySelector('[data-label-high]');
+    const prevBtn = document.querySelector('[data-prev]');
+    const nextBtn = document.querySelector('[data-next]');
+    const ringFill = document.querySelector('.ring-fill');
+    const ringPctEl = document.querySelector('[data-progress-pct]');
+    const ringCntEl = document.querySelector('[data-progress-count]');
+    const pane = document.getElementById('scenarioPane');
+
+    const RING_LEN = 150.8;
+
+    function isPsyIndex(i) { return i < 10; }
+    function getAnswer(i) { return isPsyIndex(i) ? psyAnswers[i] : spiAnswers[i - 10]; }
+    function setAnswer(i, v) { isPsyIndex(i) ? (psyAnswers[i] = v) : (spiAnswers[i - 10] = v); }
+    function answeredCount() {
+      return psyAnswers.filter((v) => v !== undefined).length + spiAnswers.filter((v) => v !== undefined).length;
+    }
+
+    function render() {
+      const isPsy = isPsyIndex(idx);
+      const prompt = isPsy ? PSY[idx] : SPI[idx - 10];
+      catEl.textContent = isPsy ? 'Psychometric' : 'Spiritual Alignment';
+      promptEl.textContent = prompt;
+
+      lowEl.textContent = isPsy ? 'Calm / Withdraw' : 'Not important';
+      midEl.textContent = isPsy ? 'Balanced' : 'Somewhat';
+      highEl.textContent = isPsy ? 'Direct / Confront' : 'Essential';
+
+      const existing = getAnswer(idx);
+      slider.value = existing !== undefined ? existing : 50;
+      scoreEl.textContent = slider.value;
+
+      prevBtn.disabled = idx === 0;
+      nextBtn.textContent = idx === TOTAL - 1 ? 'Finish →' : 'Next →';
+
+      // Progress ring
+      const cnt = answeredCount();
+      const pct = Math.round((cnt / TOTAL) * 100);
+      ringPctEl.textContent = pct + '%';
+      ringCntEl.textContent = cnt;
+      ringFill.style.strokeDashoffset = RING_LEN - (RING_LEN * pct) / 100;
+
+      pane.classList.remove('scenario');
+      void pane.offsetWidth;
+      pane.classList.add('scenario');
+    }
+
+    slider.addEventListener('input', () => { scoreEl.textContent = slider.value; });
+
+    function commitCurrent() {
+      const v = Number(slider.value);
+      setAnswer(idx, v);
+      if (isPsyIndex(idx)) MDM.store.savePsy(user.id, idx, v);
+      else MDM.store.saveSpi(user.id, idx - 10, v);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      commitCurrent();
+      if (idx < TOTAL - 1) {
+        idx += 1;
+        render();
+      } else {
+        // Finished — redirect
+        window.location.href = 'candidate-phase3.html';
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      commitCurrent();
+      if (idx > 0) { idx -= 1; render(); }
+    });
+
+    // Resume from first unanswered
+    let resumeIdx = 0;
+    for (let i = 0; i < TOTAL; i++) {
+      if (getAnswer(i) === undefined) { resumeIdx = i; break; }
+      resumeIdx = Math.min(i + 1, TOTAL - 1);
+    }
+    idx = resumeIdx;
+    render();
+  </script>
+</body>
+</html>
