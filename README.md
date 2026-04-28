@@ -41,13 +41,9 @@ Deep emerald + antique gold + cream/charcoal. Avoids "hookup app" colors per the
 4. **Match Dashboard** — Animated SC dial + radar chart + Wali Anchor Badge. Lead with score, not photos.
 5. **Wali Portal** — Confidence slider injects ω into the formula. Live SC preview as Wali drags.
 
-## Compatibility Formula
+## Compatibility Scoring
 
-```
-SC(u,v) = k · (Σ(w·φ) + Σ(θ·ψ)) / (Δ + ε) · (1 + α·ln(1 + ω))
-```
-
-Implemented exactly in `assets/js/formula.js` so every SC display in the UI uses the same math.
+The real Success Coefficient algorithm is **IP-protected** and lives in the production backend. This demo uses a **mock** implementation in `assets/js/formula.js` that returns plausible-looking scores from a simple weighted blend — it does NOT reproduce the production math.
 
 ## File Map
 
@@ -57,7 +53,7 @@ pages/                  Candidate, Wali, Admin pages
 assets/css/             tokens, base, components, pages
 assets/js/              auth, store, mock-data, formula, dial, radar, drag-drop, router
 assets/img/             logo, 8-point geometric pattern, 9 placeholder avatars
-Project Resources/      Source brief PDFs + project-plan.md (working reference)
+Project Resources/      Briefing material (gitignored — IP-sensitive)
 ```
 
 ## Out of Scope

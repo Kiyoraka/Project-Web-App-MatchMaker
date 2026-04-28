@@ -1,9 +1,8 @@
 # List of ignore folder and files
 /[Tt]emp/
 
-# Working plan files (Alice's reference, not tracked)
-Project Resources/project-plan.md
-Project Resources/project-plan-*.md
+# Project Resources (briefing material + working plan, IP-sensitive — NOT tracked)
+Project Resources/
 
 # OS / IDE
 .DS_Store
