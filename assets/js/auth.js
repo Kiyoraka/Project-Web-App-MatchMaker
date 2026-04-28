@@ -36,7 +36,7 @@
       }
       const user = { role: 'wali', id: wali.id, email: trimmedEmail, name: wali.name, avatar: wali.avatar };
       MDM.store.setCurrentUser(user);
-      return { user, redirect: 'pages/wali-inbox.html' };
+      return { user, redirect: 'pages/wali-dashboard.html' };
     }
 
     // Candidate path

@@ -13,226 +13,168 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/shell.css">
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
 </head>
-<body class="bg-pattern">
-  <header class="app-header">
-    <div class="container-wide row-between">
-      <a class="brand" href="admin-dashboard.html">
-        <img src="../assets/img/logo.svg" alt=""> MyDeenMate · Admin
-      </a>
-      <div class="row gap-4">
-        <span class="pill pill-approved">★ Lead Scientist</span>
-        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
-        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
-      </div>
-    </div>
-  </header>
+<body>
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="page-header">
+        <button class="hamburger" data-hamburger aria-label="Toggle navigation">
+          <span class="hamburger-bars"><span></span><span></span><span></span></span>
+        </button>
+        <div class="page-header-title">
+          <span class="page-header-eyebrow">Operational View</span>
+          <h1 class="page-header-h" data-page-title>Mission Control</h1>
+        </div>
+        <div class="page-header-actions">
+          <span class="pill pill-approved">★ Admin</span>
+        </div>
+      </header>
 
-  <main class="admin-shell">
-    <div class="container-wide">
-      <p class="eyebrow">Operational View</p>
-      <h1 style="margin-bottom: var(--space-8);">Mission Control</h1>
+      <div class="panel-wrap">
 
-      <section class="bento" style="margin-bottom: var(--space-8);">
-        <div class="card">
-          <div class="stat">
-            <span class="stat-label">Verified Candidates</span>
-            <span class="stat-value" data-stat-candidates>0</span>
-            <span class="stat-meta">k = 1 cleared the integrity gate</span>
+        <!-- OVERVIEW :: Mission Control -->
+        <section class="panel" data-panel="overview">
+          <div class="grid grid-4" style="margin-bottom: var(--space-6);">
+            <div class="card"><div class="stat">
+              <span class="stat-label">Verified Candidates</span>
+              <span class="stat-value" data-stat-candidates>0</span>
+              <span class="stat-meta">k = 1 cleared the integrity gate</span>
+            </div></div>
+            <div class="card"><div class="stat">
+              <span class="stat-label">Active Walis</span>
+              <span class="stat-value" data-stat-walis>0</span>
+              <span class="stat-meta">Mentors in current cohort</span>
+            </div></div>
+            <div class="card card-emerald"><div class="stat">
+              <span class="stat-label" style="color: rgba(245, 232, 196, 0.85);">Approved Matches</span>
+              <span class="stat-value" data-stat-approved style="color: var(--color-gold-300);">0</span>
+              <span class="stat-meta" style="color: rgba(245, 232, 196, 0.7);">Wali anchor + chat unlocked</span>
+            </div></div>
+            <div class="card"><div class="stat">
+              <span class="stat-label">In Review</span>
+              <span class="stat-value" data-stat-reviewing>0</span>
+              <span class="stat-meta" data-stat-pending-meta>—</span>
+            </div></div>
           </div>
-        </div>
-        <div class="card">
-          <div class="stat">
-            <span class="stat-label">Active Walis</span>
-            <span class="stat-value" data-stat-walis>0</span>
-            <span class="stat-meta">Mentors reviewing in current cohort</span>
+
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-3);">Quick Glance</h3>
+            <p class="text-muted">Use the left nav to drill into Candidates, Walis, and Matches data, or open the Formula Engine reference card.</p>
           </div>
-        </div>
-        <div class="card card-emerald">
-          <div class="stat">
-            <span class="stat-label" style="color: rgba(245, 232, 196, 0.85);">Approved Matches</span>
-            <span class="stat-value" data-stat-approved style="color: var(--color-gold-300);">0</span>
-            <span class="stat-meta" style="color: rgba(245, 232, 196, 0.7);">Wali anchor + interaction unlocked</span>
+        </section>
+
+        <!-- OVERVIEW :: Recent Activity -->
+        <section class="panel" data-panel="activity">
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-3);">Recent Match Feed</h3>
+            <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">Most recent match activity across all walis.</p>
+            <div id="matchFeed" class="stack-sm"></div>
           </div>
-        </div>
-        <div class="card">
-          <div class="stat">
-            <span class="stat-label">In Review</span>
-            <span class="stat-value" data-stat-reviewing>0</span>
-            <span class="stat-meta" data-stat-pending-meta>—</span>
-          </div>
-        </div>
+        </section>
 
-        <div class="card bento-span-3 org-card">
-          <div class="row-between" style="margin-bottom: var(--space-4);">
-            <h3 style="margin:0;">Technical Team Org Chart</h3>
-            <span class="text-muted" style="font-size: var(--fs-xs);">Reference: May 2026 brief</span>
-          </div>
-          <div data-org-chart></div>
-        </div>
-
-        <div class="card formula-card">
-          <h3 style="font-family: var(--font-display); color: var(--text-primary); margin-bottom: var(--space-3);">Success Coefficient</h3>
-          <p style="margin-bottom: var(--space-4);">Score = f(<strong>k</strong> · alignment · anchor)</p>
-          <ul class="stack-sm" style="font-size: var(--fs-xs);">
-            <li>k — integrity gate (e-KYC pass)</li>
-            <li>alignment — psychometric + spiritual / friction</li>
-            <li>anchor — Wali confidence (logarithmic)</li>
-          </ul>
-          <p style="margin-top: var(--space-4); font-size: var(--fs-xs); color: var(--text-muted); font-family: var(--font-body);">
-            The full equation is held in the IP-protected production engine.
-          </p>
-        </div>
-      </section>
-
-      <section class="grid grid-2" style="margin-bottom: var(--space-8);">
-        <div class="card">
-          <h3 style="margin-bottom: var(--space-3);">Recent Match Feed</h3>
-          <div id="matchFeed" class="stack-sm"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom: var(--space-3);">Operational Roles</h3>
-          <table class="table">
-            <thead><tr><th>Role</th><th>Output</th></tr></thead>
-            <tbody>
-              <tr><td>Product / Lead Scientist</td><td>Formula vision &amp; weights</td></tr>
-              <tr><td>Backend Developer</td><td>Logic &amp; calculation</td></tr>
-              <tr><td>Frontend / Mobile</td><td>Candidate &amp; Wali UIs</td></tr>
-              <tr><td>DevOps</td><td>Cloud + CI/CD</td></tr>
-              <tr><td>DBA</td><td>Psychometric &amp; spiritual data</td></tr>
-              <tr><td>Data Scientist / AI</td><td>Algorithm refinement</td></tr>
-              <tr><td>UI/UX Designer</td><td>Wali consultation journey</td></tr>
-              <tr><td>Cybersecurity</td><td>e-KYC &amp; data privacy</td></tr>
-              <tr><td>QA</td><td>Divergence factor audit</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="grid grid-2" style="margin-bottom: var(--space-8);">
-        <div>
-          <h3 style="margin-bottom: var(--space-3);">Candidates</h3>
+        <!-- DATA :: Candidates -->
+        <section class="panel" data-panel="candidates">
           <div class="admin-table-wrap">
             <table class="table">
-              <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>City</th></tr></thead>
+              <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>City</th><th>Bio</th></tr></thead>
               <tbody id="candidatesTable"></tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <div>
-          <h3 style="margin-bottom: var(--space-3);">Walis</h3>
+        <!-- DATA :: Walis -->
+        <section class="panel" data-panel="walis">
           <div class="admin-table-wrap">
             <table class="table">
-              <thead><tr><th>Name</th><th>Relation</th><th>Mentee</th></tr></thead>
+              <thead><tr><th>Name</th><th>Email</th><th>Relation</th><th>Mentee</th></tr></thead>
               <tbody id="walisTable"></tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section style="margin-bottom: var(--space-8);">
-        <h3 style="margin-bottom: var(--space-3);">All Matches</h3>
-        <div class="admin-table-wrap">
-          <table class="table">
-            <thead><tr><th>ID</th><th>Pair</th><th>Wali</th><th>Raw</th><th>ω</th><th>Status</th></tr></thead>
-            <tbody id="matchesTable"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  </main>
+        <!-- DATA :: Matches -->
+        <section class="panel" data-panel="matches">
+          <div class="admin-table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>Pair</th><th>Wali</th><th>Raw</th><th>ω</th><th>Status</th></tr></thead>
+              <tbody id="matchesTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- REFERENCE :: Formula Engine -->
+        <section class="panel" data-panel="formula">
+          <div class="card formula-card">
+            <h3 style="font-family: var(--font-display); color: var(--text-primary); margin-bottom: var(--space-3);">Success Coefficient</h3>
+            <p style="margin-bottom: var(--space-4);">Score = f(<strong>k</strong> · alignment · anchor)</p>
+            <ul class="stack-sm" style="font-size: var(--fs-sm);">
+              <li><strong>k</strong> — Integrity gate (e-KYC pass / boolean multiplier)</li>
+              <li><strong>alignment</strong> — Psychometric + Spiritual reads divided by Δ + ε friction</li>
+              <li><strong>anchor</strong> — Wali confidence (logarithmic boost, plateaus naturally)</li>
+            </ul>
+            <p style="margin-top: var(--space-5); font-size: var(--fs-xs); color: var(--text-muted); font-family: var(--font-body);">
+              The full equation is held in the IP-protected production engine. The demo uses a mock blend in <code>assets/js/formula.js</code> for stakeholder walk-throughs.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
 
   <script src="../assets/js/mock-data.js"></script>
   <script src="../assets/js/store.js"></script>
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/router.js"></script>
+  <script src="../assets/js/shell.js"></script>
   <script>
+    MDM.router.applyTheme();
     const user = MDM.router.guard('admin');
-    if (!user) { /* */ }
-    MDM.router.bindLogout();
-    MDM.router.bindThemeToggle();
+    if (!user) { /* redirected */ }
+
+    const stats = MDM.store.getStats();
+
+    const shell = MDM.shell.init({
+      brandName: 'MyDeenMate',
+      brandSub: 'Admin Console',
+      nav: [
+        {
+          label: 'Overview',
+          items: [
+            { id: 'overview', label: 'Mission Control', icon: '◆' },
+            { id: 'activity', label: 'Recent Activity', icon: '⟳' }
+          ]
+        },
+        {
+          label: 'Data',
+          items: [
+            { id: 'candidates', label: 'Candidates', icon: '◐', count: stats.verifiedCandidates },
+            { id: 'walis', label: 'Walis', icon: '★', count: stats.activeWalis },
+            { id: 'matches', label: 'Matches', icon: '∞', count: stats.approvedMatches + stats.pendingMatches + stats.reviewingMatches }
+          ]
+        },
+        {
+          label: 'Reference',
+          items: [
+            { id: 'formula', label: 'Formula Engine', icon: '∫' }
+          ]
+        }
+      ],
+      defaultHash: 'overview',
+      user: { name: user.name || 'Administrator', role: 'Admin', avatar: null }
+    });
+
+    // ============ Populate panels ============
 
     // Stats
-    const stats = MDM.store.getStats();
     document.querySelector('[data-stat-candidates]').textContent = stats.verifiedCandidates;
     document.querySelector('[data-stat-walis]').textContent = stats.activeWalis;
     document.querySelector('[data-stat-approved]').textContent = stats.approvedMatches;
     document.querySelector('[data-stat-reviewing]').textContent = stats.reviewingMatches + stats.pendingMatches;
     document.querySelector('[data-stat-pending-meta]').textContent = `${stats.pendingMatches} pending · ${stats.reviewingMatches} reviewing`;
-
-    // Org chart inline SVG
-    document.querySelector('[data-org-chart]').innerHTML = `
-      <svg viewBox="0 0 900 460" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Technical team org chart">
-        <defs>
-          <linearGradient id="orgEm" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="var(--color-emerald-500)"/>
-            <stop offset="1" stop-color="var(--color-emerald-700)"/>
-          </linearGradient>
-          <linearGradient id="orgGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="var(--color-gold-300)"/>
-            <stop offset="1" stop-color="var(--color-gold-500)"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Top: Product Manager -->
-        <g>
-          <rect x="350" y="10" width="200" height="60" rx="14" fill="url(#orgEm)"/>
-          <text x="450" y="36" text-anchor="middle" fill="#FAF8F3" font-family="Plus Jakarta Sans" font-weight="700" font-size="14">Product Manager</text>
-          <text x="450" y="54" text-anchor="middle" fill="#F5E8C4" font-family="Inter" font-size="11">Lead Scientist (You)</text>
-        </g>
-
-        <!-- Connectors -->
-        <line x1="450" y1="70" x2="200" y2="120" stroke="var(--border-default)" stroke-width="2"/>
-        <line x1="450" y1="70" x2="450" y2="120" stroke="var(--border-default)" stroke-width="2" stroke-dasharray="4 4"/>
-        <line x1="450" y1="70" x2="700" y2="120" stroke="var(--border-default)" stroke-width="2"/>
-        <line x1="700" y1="70" x2="830" y2="160" stroke="var(--border-default)" stroke-width="2" stroke-dasharray="4 4"/>
-
-        <!-- Left: Core Engineering -->
-        <g>
-          <rect x="40" y="120" width="320" height="320" rx="18" fill="none" stroke="var(--border-default)" stroke-width="2" stroke-dasharray="4 4"/>
-          <text x="60" y="146" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" fill="var(--text-primary)">⚙ Core Engineering</text>
-        </g>
-        ${['Backend Developer','Frontend / Mobile','DevOps Specialist','Database Admin'].map((label, i) => {
-          const y = 170 + i * 64;
-          const sub = ['Formula logic','iOS/Android UI','Cloud + CI/CD','Data structure'][i];
-          return `
-            <g>
-              <rect x="60" y="${y}" width="280" height="48" rx="10" fill="var(--bg-surface)" stroke="var(--color-emerald-500)" stroke-width="1.5"/>
-              <text x="78" y="${y + 22}" font-family="Inter" font-weight="600" font-size="12" fill="var(--text-primary)">${label}</text>
-              <text x="78" y="${y + 38}" font-family="Inter" font-size="10" fill="var(--text-muted)">${sub}</text>
-            </g>
-          `;
-        }).join('')}
-
-        <!-- Right: Specialized & Leadership -->
-        <g>
-          <rect x="540" y="120" width="320" height="320" rx="18" fill="none" stroke="var(--border-default)" stroke-width="2" stroke-dasharray="4 4"/>
-          <text x="560" y="146" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" fill="var(--text-primary)">⊕ Specialized &amp; Leadership</text>
-        </g>
-        ${['Data Scientist / AI','UI/UX Designer','Cybersecurity','QA Engineer'].map((label, i) => {
-          const y = 170 + i * 64;
-          const sub = ['Algorithm tuning','Wali journey','Zero-Trust + e-KYC','Divergence audit'][i];
-          return `
-            <g>
-              <rect x="560" y="${y}" width="280" height="48" rx="10" fill="var(--bg-surface)" stroke="var(--color-gold-500)" stroke-width="1.5"/>
-              <text x="578" y="${y + 22}" font-family="Inter" font-weight="600" font-size="12" fill="var(--text-primary)">${label}</text>
-              <text x="578" y="${y + 38}" font-family="Inter" font-size="10" fill="var(--text-muted)">${sub}</text>
-            </g>
-          `;
-        }).join('')}
-
-        <!-- Wali external -->
-        <g>
-          <rect x="700" y="6" width="190" height="58" rx="14" fill="url(#orgGold)"/>
-          <text x="795" y="32" text-anchor="middle" fill="#0F4C3A" font-family="Plus Jakarta Sans" font-weight="700" font-size="13">The Wali / Mentor</text>
-          <text x="795" y="50" text-anchor="middle" fill="#0F4C3A" font-family="Inter" font-size="10">External anchor input</text>
-        </g>
-      </svg>
-    `;
 
     // Recent feed
     const feed = document.getElementById('matchFeed');
@@ -242,7 +184,7 @@
       const div = document.createElement('div');
       div.className = 'row';
       div.style.justifyContent = 'space-between';
-      div.style.padding = 'var(--space-2) 0';
+      div.style.padding = 'var(--space-3) 0';
       div.style.borderBottom = '1px dashed var(--border-subtle)';
       div.innerHTML = `
         <div class="row gap-2">
@@ -259,7 +201,7 @@
     const cTbody = document.getElementById('candidatesTable');
     MDM.store.getCandidates().forEach((c) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${c.name}</td><td class="mono">${c.email}</td><td>${c.age}</td><td>${c.city}</td>`;
+      tr.innerHTML = `<td>${c.name}</td><td class="mono">${c.email}</td><td>${c.age}</td><td>${c.city}</td><td style="max-width:340px; font-size: var(--fs-xs); color: var(--text-secondary);">${c.bio}</td>`;
       cTbody.appendChild(tr);
     });
 
@@ -267,7 +209,7 @@
     MDM.store.getWalis().forEach((w) => {
       const mentee = MDM.store.getCandidateById(w.relationshipTo);
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${w.name}</td><td>${w.relation}</td><td>${mentee ? mentee.name : '—'}</td>`;
+      tr.innerHTML = `<td>${w.name}</td><td class="mono">${w.email}</td><td>${w.relation}</td><td>${mentee ? mentee.name : '—'}</td>`;
       wTbody.appendChild(tr);
     });
 

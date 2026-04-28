@@ -13,62 +13,137 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/shell.css">
 
   <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
 </head>
-<body class="bg-pattern">
-  <header class="app-header">
-    <div class="container row-between">
-      <a class="brand" href="candidate-match.html">
-        <img src="../assets/img/logo.svg" alt=""> MyDeenMate
-      </a>
-      <div class="row gap-4">
-        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
-        <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
-      </div>
-    </div>
-  </header>
+<body>
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="page-header">
+        <button class="hamburger" data-hamburger aria-label="Toggle navigation">
+          <span class="hamburger-bars"><span></span><span></span><span></span></span>
+        </button>
+        <div class="page-header-title">
+          <span class="page-header-eyebrow">Final Synthesis</span>
+          <h1 class="page-header-h" data-page-title>Your Match</h1>
+        </div>
+        <div class="page-header-actions">
+          <span class="pill pill-approved" data-name-pill>—</span>
+        </div>
+      </header>
 
-  <main class="match-shell">
-    <div class="container">
-      <p class="eyebrow text-center">Phase 5 · Final Synthesis</p>
+      <div class="panel-wrap">
 
-      <section class="match-hero">
-        <div id="dialHost" data-dial-host></div>
-        <h1 style="margin-top: var(--space-4);">A high-probability match has been found.</h1>
-        <p class="text-muted" style="max-width: 620px;">This score is your <em>Strategic Compatibility</em> — combining your psychometric profile, spiritual alignment, and your Wali's anchor. It updates the moment your guardian submits their review.</p>
-        <div data-wali-badge></div>
-      </section>
+        <!-- MY MATCH :: Current Match -->
+        <section class="panel" data-panel="match">
+          <section class="match-hero" style="margin-bottom: var(--space-8);">
+            <div id="dialHost"></div>
+            <h2 style="margin-top: var(--space-4); text-align:center;">A high-probability match has been found.</h2>
+            <p class="text-muted" style="max-width: 620px; text-align:center;">This score is your <em>Strategic Compatibility</em> — combining your psychometric profile, spiritual alignment, and your Wali's anchor. It updates the moment your guardian submits their review.</p>
+            <div data-wali-badge></div>
+          </section>
 
-      <div class="match-summary">
-        <section class="card card-glass">
-          <h3 style="margin-bottom: var(--space-4);">Your Match</h3>
-          <div class="match-profile">
-            <img class="avatar avatar-xl" data-match-avatar style="margin: 0 auto var(--space-4); display:block;">
-            <h2 data-match-name>—</h2>
-            <p class="text-muted mono" data-match-meta style="margin-top: var(--space-1);">—</p>
-            <p data-match-bio style="margin-top: var(--space-4); line-height: var(--lh-relaxed);">—</p>
+          <div class="match-summary">
+            <section class="card card-glass">
+              <h3 style="margin-bottom: var(--space-4);">Your Match</h3>
+              <div class="match-profile">
+                <img class="avatar avatar-xl" data-match-avatar style="margin: 0 auto var(--space-4); display:block;">
+                <h2 data-match-name>—</h2>
+                <p class="text-muted mono" data-match-meta style="margin-top: var(--space-1);">—</p>
+                <p data-match-bio style="margin-top: var(--space-4); line-height: var(--lh-relaxed);">—</p>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3 style="margin-bottom: var(--space-3);">Trait Resonance</h3>
+              <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">A six-axis read of where you align and where you'll need conversation.</p>
+              <div data-radar-host style="aspect-ratio: 1/1; max-width: 360px; margin: 0 auto;"></div>
+            </section>
           </div>
         </section>
 
-        <section class="card">
-          <h3 style="margin-bottom: var(--space-3);">Trait Resonance</h3>
-          <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">A six-axis read of where you align and where you'll need conversation.</p>
-          <div data-radar-host style="aspect-ratio: 1/1; max-width: 360px; margin: 0 auto;"></div>
+        <!-- MY MATCH :: Wali Status -->
+        <section class="panel" data-panel="wali-status">
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-4);">Wali Anchor</h3>
+            <div data-wali-detail></div>
+          </div>
         </section>
-      </div>
 
-      <section class="card">
-        <h3 style="margin-bottom: var(--space-4);">Green Flags</h3>
-        <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">Each of your non-negotiables this match has cleared.</p>
-        <div class="green-flags" data-green-flags></div>
-      </section>
+        <!-- MY MATCH :: Green Flags -->
+        <section class="panel" data-panel="flags">
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-3);">Green Flags Cleared</h3>
+            <p class="text-muted" style="font-size: var(--fs-sm); margin-bottom: var(--space-4);">Each of your non-negotiables this match cleared.</p>
+            <div class="green-flags" data-green-flags></div>
+          </div>
 
-      <div class="interaction-lock">
-        🔒 <strong>Interaction Locked</strong> — Direct messaging unlocks once your Wali completes their confidence review.
+          <div class="interaction-lock" style="margin-top: var(--space-6);">
+            🔒 <strong>Interaction Locked</strong> — Direct messaging unlocks once your Wali completes their confidence review.
+          </div>
+        </section>
+
+        <!-- MY PROFILE :: Resonance -->
+        <section class="panel" data-panel="resonance">
+          <p class="panel-sub">Your psychometric and spiritual answers from Phase 2. Read-only after submission.</p>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-4);">Psychometric (10)</h3>
+              <div data-psy-list class="stack-sm" style="font-size: var(--fs-sm);"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-4);">Spiritual Alignment (10)</h3>
+              <div data-spi-list class="stack-sm" style="font-size: var(--fs-sm);"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY PROFILE :: Tiles -->
+        <section class="panel" data-panel="tiles">
+          <p class="panel-sub">Your non-negotiables and preferences from the Sorting Desk.</p>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-3);">Δ Dealbreakers</h3>
+              <div data-delta-tiles class="row" style="flex-wrap: wrap;"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-3);">ε Preferences</h3>
+              <div data-epsilon-tiles class="row" style="flex-wrap: wrap;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY PROFILE :: Verification -->
+        <section class="panel" data-panel="verification">
+          <p class="panel-sub">Your Integrity Lock status. All three checks must remain valid for the matching engine to keep your profile active.</p>
+          <div class="card">
+            <div class="lock-checklist" data-verification-list></div>
+          </div>
+        </section>
+
+        <!-- ACCOUNT :: Settings -->
+        <section class="panel" data-panel="account">
+          <div class="card">
+            <h3 style="margin-bottom: var(--space-3);">Account</h3>
+            <p class="text-muted" style="margin-bottom: var(--space-4);">Manage your demo session.</p>
+            <table class="table">
+              <tbody>
+                <tr><td>Email</td><td class="mono" data-acc-email>—</td></tr>
+                <tr><td>Display Name</td><td data-acc-name>—</td></tr>
+                <tr><td>Role</td><td>Candidate</td></tr>
+              </tbody>
+            </table>
+            <div class="row gap-4" style="margin-top: var(--space-6);">
+              <button class="btn btn-ghost" id="resetDemo">Reset demo data</button>
+              <a href="#" class="btn btn-primary" data-logout>Sign out</a>
+            </div>
+          </div>
+        </section>
+
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <script src="../assets/js/mock-data.js"></script>
   <script src="../assets/js/store.js"></script>
@@ -77,13 +152,12 @@
   <script src="../assets/js/formula.js"></script>
   <script src="../assets/js/dial.js"></script>
   <script src="../assets/js/radar.js"></script>
+  <script src="../assets/js/shell.js"></script>
   <script>
+    MDM.router.applyTheme();
     const user = MDM.router.guard('candidate');
-    if (!user) { /* */ }
-    MDM.router.bindLogout();
-    MDM.router.bindThemeToggle();
+    if (!user) { /* redirected */ }
 
-    // Find a match where this candidate appears, else fall back to match-001
     const allMatches = MDM.store.getMatches();
     let match = allMatches.find((m) => m.candidateA === user.id || m.candidateB === user.id);
     if (!match) match = allMatches[0];
@@ -93,18 +167,51 @@
     const partner = MDM.store.getCandidateById(partnerId);
     const wali = MDM.store.getWaliById(match.waliId);
 
-    // Profile
+    // ============ Shell ============
+    MDM.shell.init({
+      brandName: 'MyDeenMate',
+      brandSub: 'Candidate',
+      nav: [
+        {
+          label: 'My Match',
+          items: [
+            { id: 'match',       label: 'Current Match', icon: '◆' },
+            { id: 'wali-status', label: 'Wali Status',   icon: '★' },
+            { id: 'flags',       label: 'Green Flags',   icon: '✓' }
+          ]
+        },
+        {
+          label: 'My Profile',
+          items: [
+            { id: 'resonance',    label: 'Resonance Profile', icon: '◐' },
+            { id: 'tiles',        label: 'Non-Negotiables',   icon: '☷' },
+            { id: 'verification', label: 'Verification',      icon: '🔒' }
+          ]
+        },
+        {
+          label: 'Account',
+          items: [
+            { id: 'account', label: 'Settings', icon: '⚙' }
+          ]
+        }
+      ],
+      defaultHash: 'match',
+      user: { name: me.name || 'Candidate', role: 'Candidate', avatar: me.avatar }
+    });
+
+    // Match name pill
+    document.querySelector('[data-name-pill]').textContent = '★ ' + (me.name || 'Candidate');
+
+    // ============ MATCH PANEL ============
     document.querySelector('[data-match-avatar]').src = `../assets/img/avatars/${partner.avatar}`;
     document.querySelector('[data-match-name]').textContent = partner.name;
     document.querySelector('[data-match-meta]').textContent = `${partner.age} · ${partner.city}`;
     document.querySelector('[data-match-bio]').textContent = partner.bio;
 
-    // Dial
     const result = MDM.formula.computeForMatch(match);
     const dial = MDM.dial.createDial(document.getElementById('dialHost'), { size: 240, label: 'Strategic Match' });
     setTimeout(() => dial.animateTo(result.sc, 1300), 350);
 
-    // Radar
     const axes = MDM.MOCK.RADAR_AXES;
     const a = me.traits;
     const b = partner.traits;
@@ -126,24 +233,119 @@
       flagsHost.appendChild(div);
     });
 
-    // Wali badge
+    // Wali badge — appears on hero
     const badgeHost = document.querySelector('[data-wali-badge]');
     function renderBadge() {
       const m = MDM.store.getMatchById(match.id);
       if (m && m.omega !== null && m.omega !== undefined) {
-        badgeHost.innerHTML = `<span class="pill pill-verified">★ Wali Verified ✓ +${result.waliBoost}% boost</span>`;
+        const r = MDM.formula.computeForMatch(m);
+        badgeHost.innerHTML = `<span class="pill pill-verified">★ Wali Verified ✓ +${r.waliBoost}% boost</span>`;
       } else {
         badgeHost.innerHTML = `<span class="pill pill-pending">⏳ Wali Reviewing... (${wali ? wali.name : 'Mentor'})</span>`;
       }
     }
     renderBadge();
-    // Poll for wali submission so cross-window demo updates without a manual refresh
+
+    // Wali Status panel detail
+    function renderWaliDetail() {
+      const m = MDM.store.getMatchById(match.id);
+      const host = document.querySelector('[data-wali-detail]');
+      if (m && m.omega !== null && m.omega !== undefined) {
+        const r = MDM.formula.computeForMatch(m);
+        host.innerHTML = `
+          <p style="margin-bottom: var(--space-3);"><strong>${wali ? wali.name : 'Your Wali'}</strong> has submitted their confidence anchor.</p>
+          <div class="green-flag" style="display:inline-flex;">Anchor ω = ${m.omega}/100</div>
+          <div class="green-flag" style="display:inline-flex; margin-left: var(--space-2);">Boost: +${r.waliBoost}%</div>
+          <p class="text-muted" style="margin-top: var(--space-4); font-size: var(--fs-sm);">Direct messaging is now unlocked.</p>
+        `;
+      } else {
+        host.innerHTML = `
+          <p style="margin-bottom: var(--space-3);"><strong>${wali ? wali.name : 'Your Wali'}</strong> has not yet submitted their review.</p>
+          <p class="text-muted" style="font-size: var(--fs-sm);">Once they sign off, your final score will update and the chat lock releases.</p>
+        `;
+      }
+    }
+    renderWaliDetail();
+
+    // Cross-window poll
     setInterval(() => {
       const m = MDM.store.getMatchById(match.id);
       const fresh = MDM.formula.computeForMatch(m);
       if (Math.abs(fresh.sc - dial.value) > 0.5) dial.animateTo(fresh.sc, 800);
       renderBadge();
+      renderWaliDetail();
     }, 2500);
+
+    // ============ RESONANCE ============
+    const profile = MDM.store.getProfile(me.id);
+    const psyList = document.querySelector('[data-psy-list]');
+    const spiList = document.querySelector('[data-spi-list]');
+    MDM.MOCK.SCENARIOS_PSY.forEach((p, i) => {
+      const v = profile.psyAnswers[i];
+      const div = document.createElement('div');
+      div.style.padding = 'var(--space-2) 0';
+      div.style.borderBottom = '1px dashed var(--border-subtle)';
+      div.innerHTML = `<div>${p}</div><div class="mono text-muted" style="font-size: var(--fs-xs);">Score: ${v !== undefined ? v : '—'}</div>`;
+      psyList.appendChild(div);
+    });
+    MDM.MOCK.SCENARIOS_SPI.forEach((p, i) => {
+      const v = profile.spiAnswers[i];
+      const div = document.createElement('div');
+      div.style.padding = 'var(--space-2) 0';
+      div.style.borderBottom = '1px dashed var(--border-subtle)';
+      div.innerHTML = `<div>${p}</div><div class="mono text-muted" style="font-size: var(--fs-xs);">Score: ${v !== undefined ? v : '—'}</div>`;
+      spiList.appendChild(div);
+    });
+
+    // ============ TILES ============
+    function renderTiles(host, ids) {
+      const tilesHost = document.querySelector(host);
+      tilesHost.innerHTML = '';
+      if (!ids || ids.length === 0) {
+        tilesHost.innerHTML = '<p class="text-muted" style="font-size: var(--fs-sm);">None.</p>';
+        return;
+      }
+      ids.forEach((id) => {
+        const div = document.createElement('div');
+        div.className = 'tile';
+        div.style.cursor = 'default';
+        div.textContent = tilesById[id] || id;
+        tilesHost.appendChild(div);
+      });
+    }
+    renderTiles('[data-delta-tiles]', profile.deltaTiles);
+    renderTiles('[data-epsilon-tiles]', profile.epsilonTiles);
+
+    // ============ VERIFICATION ============
+    const vList = document.querySelector('[data-verification-list]');
+    const p1 = profile.phase1 || {};
+    const checks = [
+      { key: 'ekyc',    title: 'Identity Verification (e-KYC)', desc: 'Government-issued ID hashed and validated.' },
+      { key: 'selfie',  title: 'Live Selfie',                    desc: 'Blink-detection capture confirmed real person.' },
+      { key: 'marital', title: 'Marital Status Declaration',     desc: p1.signature ? `Signed by ${p1.signature}` : 'Legally binding affirmation.' }
+    ];
+    checks.forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'check-item' + (p1[c.key] ? ' is-complete' : '');
+      div.innerHTML = `
+        <div class="check-icon">${p1[c.key] ? '✓' : '○'}</div>
+        <div class="check-content">
+          <div class="check-title">${c.title}</div>
+          <div class="check-desc">${c.desc}</div>
+        </div>
+      `;
+      vList.appendChild(div);
+    });
+
+    // ============ ACCOUNT ============
+    document.querySelector('[data-acc-email]').textContent = user.email || '—';
+    document.querySelector('[data-acc-name]').textContent = me.name || '—';
+    document.getElementById('resetDemo').addEventListener('click', () => {
+      if (confirm('Reset all demo data and sign out?')) {
+        MDM.store.clearAll();
+        window.location.href = '../index.html';
+      }
+    });
   </script>
 </body>
 </html>

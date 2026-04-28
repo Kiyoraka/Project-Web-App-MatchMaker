@@ -18,7 +18,7 @@
       let home;
       switch (user.role) {
         case 'admin':     home = 'admin-dashboard.html'; break;
-        case 'wali':      home = 'wali-inbox.html'; break;
+        case 'wali':      home = 'wali-dashboard.html'; break;
         case 'candidate': home = 'candidate-phase1.html'; break;
         default:          home = '../index.html';
       }

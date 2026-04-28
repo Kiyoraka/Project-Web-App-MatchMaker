@@ -19,11 +19,11 @@
 <body class="bg-pattern">
   <header class="app-header">
     <div class="container row-between">
-      <a class="brand" href="wali-inbox.html">
+      <a class="brand" href="wali-dashboard.html#pending">
         <img src="../assets/img/logo.svg" alt=""> MyDeenMate · Wali
       </a>
       <div class="row gap-4">
-        <a href="wali-inbox.html" class="btn btn-ghost btn-sm">← Back to inbox</a>
+        <a href="wali-dashboard.html#pending" class="btn btn-ghost btn-sm">← Back to inbox</a>
         <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
         <a href="#" class="btn btn-ghost btn-sm" data-logout>Sign out</a>
       </div>
@@ -113,7 +113,7 @@
     const matchId = params.get('id') || 'match-001';
     const match = MDM.store.getMatchById(matchId);
     if (!match) {
-      document.body.innerHTML = '<main class="container" style="padding: var(--space-12); text-align:center;"><h2>Match not found</h2><p><a href="wali-inbox.html">Back to inbox</a></p></main>';
+      document.body.innerHTML = '<main class="container" style="padding: var(--space-12); text-align:center;"><h2>Match not found</h2><p><a href="wali-dashboard.html#pending">Back to inbox</a></p></main>';
       throw new Error('match not found');
     }
 
@@ -180,7 +180,7 @@
     document.getElementById('submitAnchor').addEventListener('click', () => {
       const w = Number(omegaInput.value);
       MDM.store.setOmega(match.id, w);
-      window.location.href = 'wali-inbox.html';
+      window.location.href = 'wali-dashboard.html#pending';
     });
   </script>
 </body>

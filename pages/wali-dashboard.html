@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDeenMate — Wali</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/shell.css">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="page-header">
+        <button class="hamburger" data-hamburger aria-label="Toggle navigation">
+          <span class="hamburger-bars"><span></span><span></span><span></span></span>
+        </button>
+        <div class="page-header-title">
+          <span class="page-header-eyebrow">Mentor Workspace</span>
+          <h1 class="page-header-h" data-page-title>Pending</h1>
+        </div>
+        <div class="page-header-actions">
+          <span class="pill pill-pending">★ Wali</span>
+        </div>
+      </header>
+
+      <div class="panel-wrap">
+
+        <!-- REVIEW QUEUE :: Pending -->
+        <section class="panel" data-panel="pending">
+          <p class="panel-sub">Matches that have cleared the engine's gates and are awaiting your initial confidence anchor.</p>
+          <div data-list="pending" class="stack-sm"></div>
+          <div data-empty="pending" class="card text-center" style="display:none;">
+            <p class="text-muted">No pending reviews. New matches will surface here.</p>
+          </div>
+        </section>
+
+        <!-- REVIEW QUEUE :: In Review -->
+        <section class="panel" data-panel="reviewing">
+          <p class="panel-sub">You opened the report — submission still pending.</p>
+          <div data-list="reviewing" class="stack-sm"></div>
+          <div data-empty="reviewing" class="card text-center" style="display:none;">
+            <p class="text-muted">Nothing in mid-review.</p>
+          </div>
+        </section>
+
+        <!-- REVIEW QUEUE :: Approved -->
+        <section class="panel" data-panel="approved">
+          <p class="panel-sub">Reviews you've completed — chat is unlocked between candidates.</p>
+          <div data-list="approved" class="stack-sm"></div>
+          <div data-empty="approved" class="card text-center" style="display:none;">
+            <p class="text-muted">No approvals yet.</p>
+          </div>
+        </section>
+
+        <!-- MY MENTEES :: Candidates -->
+        <section class="panel" data-panel="mentees">
+          <p class="panel-sub">Candidates you anchor for. Click a row to see their open matches.</p>
+          <div class="admin-table-wrap">
+            <table class="table">
+              <thead><tr><th>Name</th><th>Age</th><th>City</th><th>Open Matches</th></tr></thead>
+              <tbody data-mentees-table></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RECORD :: My Anchors -->
+        <section class="panel" data-panel="anchors">
+          <p class="panel-sub">History of confidence anchors you've submitted.</p>
+          <div class="admin-table-wrap">
+            <table class="table">
+              <thead><tr><th>Match</th><th>Pair</th><th>ω</th><th>Status</th></tr></thead>
+              <tbody data-anchors-table></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RECORD :: Consultations -->
+        <section class="panel" data-panel="consultations">
+          <p class="panel-sub">High-risk matches where your anchor dropped the final score below the safety threshold (50%). These require a recorded consultation before chat can unlock.</p>
+          <div data-list="consultations" class="stack-sm"></div>
+          <div data-empty="consultations" class="card text-center" style="display:none;">
+            <p class="text-muted">No high-risk cases pending consultation.</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/router.js"></script>
+  <script src="../assets/js/formula.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script>
+    MDM.router.applyTheme();
+    const user = MDM.router.guard('wali');
+    if (!user) { /* redirected */ }
+
+    // Bucket matches by status / risk for nav counts and panel content
+    function buckets() {
+      const all = MDM.store.getMatches();
+      const pending = all.filter((m) => m.status === 'pending');
+      const reviewing = all.filter((m) => m.status === 'reviewing');
+      const approved = all.filter((m) => m.status === 'approved');
+      const consultations = all.filter((m) => {
+        if (m.omega === null || m.omega === undefined) return false;
+        const r = MDM.formula.computeForMatch(m);
+        return r.sc < 50;
+      });
+      return { all, pending, reviewing, approved, consultations };
+    }
+
+    const initial = buckets();
+
+    const shell = MDM.shell.init({
+      brandName: 'MyDeenMate',
+      brandSub: 'Wali Workspace',
+      nav: [
+        {
+          label: 'Review Queue',
+          items: [
+            { id: 'pending',    label: 'Pending',    icon: '⏳', count: initial.pending.length },
+            { id: 'reviewing',  label: 'In Review',  icon: '◐', count: initial.reviewing.length },
+            { id: 'approved',   label: 'Approved',   icon: '✓', count: initial.approved.length }
+          ]
+        },
+        {
+          label: 'My Mentees',
+          items: [
+            { id: 'mentees', label: 'Candidates I anchor', icon: '◑' }
+          ]
+        },
+        {
+          label: 'Record',
+          items: [
+            { id: 'anchors',       label: 'My Anchors',    icon: '★' },
+            { id: 'consultations', label: 'Consultations', icon: '⚠', count: initial.consultations.length }
+          ]
+        }
+      ],
+      defaultHash: 'pending',
+      user: { name: user.name || 'Wali', role: 'Mentor', avatar: user.avatar }
+    });
+
+    // Renderers
+    function matchRow(m) {
+      const a = MDM.store.getCandidateById(m.candidateA);
+      const b = MDM.store.getCandidateById(m.candidateB);
+      const wali = MDM.store.getWaliById(m.waliId);
+      const row = document.createElement('a');
+      row.href = `wali-review.html?id=${encodeURIComponent(m.id)}`;
+      row.className = 'match-card-row';
+      row.innerHTML = `
+        <div class="match-card-pair">
+          <img class="avatar" src="../assets/img/avatars/${a.avatar}" alt="">
+          <div style="font-size: var(--fs-lg); color: var(--text-muted);">×</div>
+          <img class="avatar" src="../assets/img/avatars/${b.avatar}" alt="">
+          <div style="margin-left: var(--space-3);">
+            <div style="font-weight: var(--fw-semibold);">${a.name} &amp; ${b.name}</div>
+            <div class="text-muted" style="font-size: var(--fs-xs);">Mentor: ${wali ? wali.name : '—'} · Raw alignment ${m.rawAlignment}%</div>
+          </div>
+        </div>
+        <span class="pill pill-${m.status}">${m.status}</span>
+      `;
+      return row;
+    }
+
+    function renderList(panelId, items) {
+      const list = document.querySelector(`[data-list="${panelId}"]`);
+      const empty = document.querySelector(`[data-empty="${panelId}"]`);
+      if (!list) return;
+      list.innerHTML = '';
+      if (items.length === 0) {
+        if (empty) empty.style.display = 'block';
+        return;
+      }
+      if (empty) empty.style.display = 'none';
+      items.forEach((m) => list.appendChild(matchRow(m)));
+    }
+
+    function renderMenteesTable() {
+      const tbody = document.querySelector('[data-mentees-table]');
+      tbody.innerHTML = '';
+      // For demo: show all candidates (since wali assignment in mock-data may not match login email)
+      MDM.store.getCandidates().forEach((c) => {
+        const open = MDM.store.getMatchesForCandidate(c.id).filter((m) => m.status !== 'approved').length;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${c.name}</td><td>${c.age}</td><td>${c.city}</td><td class="mono">${open}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAnchorsTable() {
+      const tbody = document.querySelector('[data-anchors-table]');
+      tbody.innerHTML = '';
+      MDM.store.getMatches().filter((m) => m.omega !== null && m.omega !== undefined).forEach((m) => {
+        const a = MDM.store.getCandidateById(m.candidateA);
+        const b = MDM.store.getCandidateById(m.candidateB);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="mono">${m.id}</td><td>${a.name.split(' ')[0]} &amp; ${b.name.split(' ')[0]}</td><td class="mono">${m.omega}</td><td><span class="pill pill-${m.status}">${m.status}</span></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function refreshAll() {
+      const b = buckets();
+      shell.setCount('pending', b.pending.length);
+      shell.setCount('reviewing', b.reviewing.length);
+      shell.setCount('approved', b.approved.length);
+      shell.setCount('consultations', b.consultations.length);
+      renderList('pending', b.pending);
+      renderList('reviewing', b.reviewing);
+      renderList('approved', b.approved);
+      renderList('consultations', b.consultations);
+      renderMenteesTable();
+      renderAnchorsTable();
+    }
+
+    refreshAll();
+    // Refresh when window gains focus (returning from wali-review submission)
+    window.addEventListener('focus', refreshAll);
+  </script>
+</body>
+</html>
