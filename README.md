@@ -33,13 +33,21 @@ Role is selected on the login page via radio toggle.
 
 Deep emerald + antique gold + cream/charcoal. Avoids "hookup app" colors per the product brief. Modern UI patterns applied — glassmorphism cards, bento grid, subtle Islamic 8-point geometric pattern, aurora hero gradient, animated SVG ring dial.
 
-## Operational Flow (5 phases)
+## Operational Flow
 
-1. **Integrity Lock** (Phase 1) — e-KYC mock + marital status declaration. Boolean `k` multiplier. Dark mode mandatory.
-2. **Engine Room** (Phase 2) — 20 situational sliders for psychometric + spiritual alignment.
-3. **Sorting Desk** (Phase 3) — Drag-drop tiles into Δ Dealbreakers vs ε Preferences.
-4. **Match Dashboard** — Animated SC dial + radar chart + Wali Anchor Badge. Lead with score, not photos.
-5. **Wali Portal** — Confidence slider injects ω into the formula. Live SC preview as Wali drags.
+1. **Integrity Lock** — e-KYC mock + live selfie + marital status declaration. Dark mode mandatory.
+2. **Engine Room** — 10 psychometric + 10 spiritual situational sliders. Building Your Resonance Profile.
+3. **Sorting Desk** — Drag-drop 12 tiles into Δ Dealbreakers vs ε Preferences. High-friction warning above 5 dealbreakers.
+4. **Match Dashboard** — Animated SVG ring dial + 6-axis radar chart + green-flag pills + Wali Anchor Badge. Lead with the score, never with a photo.
+5. **Wali Portal** — Inbox of pending reviews + match report with confidence slider. Live mini-dial preview updates in real time. High-Risk banner if score drops below 50%.
+6. **Admin Console** — Bento dashboard with stat tiles, inline-SVG team org chart, recent match feed, role table, and read-only candidates / walis / matches tables.
+
+## Demo Walk-through (two browser windows)
+
+1. **Window A** — login as `aisha@example.com` (Candidate). Walk Integrity Lock → 20 sliders → Sorting Desk → Match Dashboard. Note Wali Anchor Badge is "Reviewing".
+2. **Window B** — login as `wali.uncle@example.com` (Wali). Open the inbox, click match-001, drag the confidence slider, watch the mini-dial update live, click Submit Anchor.
+3. **Window A** — within ~2.5s the dial re-animates to the new score and the badge flips to "Wali Verified" with the boost percentage.
+4. **Window C (optional)** — login as `admin@gmail.com` to see the bento dashboard with all match states.
 
 ## Compatibility Scoring
 
